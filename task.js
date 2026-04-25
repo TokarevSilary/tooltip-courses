@@ -21,22 +21,14 @@ ourText.forEach(el => {
 
         const title = target.getAttribute("title");
         currentTarget = target;
+        const position = currentTarget.getBoundingClientRect();
 
         tooltip = document.createElement("div");
         tooltip.innerHTML = title;
         tooltip.classList.add("tooltip");
-        target.insertAdjacentElement("afterend", tooltip);
-        updatePosition()
+        tooltip.style.position = "absolute";
+        tooltip.style.top = position.bottom + window.scrollY + "px";
+        tooltip.style.left = position.left + window.scrollX + "px";
+        document.body.appendChild(tooltip);
     })
 })
-
-function updatePosition() {
-    if(!currentTarget || !tooltip) return;
-
-    const position = currentTarget.getBoundingClientRect();
-    tooltip.style.top = position.bottom + "px";
-    tooltip.style.left = position.left + "px";
-}
-
-window.addEventListener("resize", updatePosition);
-window.addEventListener("scroll", updatePosition);
